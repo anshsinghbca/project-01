@@ -1,28 +1,37 @@
 const express=require('express');
+
 const users=require('./MOCK_DATA.json');
 
 const app=express();
 
-const PORT=5000;
+const PORT=8000;
 
-app.get('/users',(req,res)=>{
-    const html=`<ul>
-    ${users.map(user=>`<li>${user.first_name}</li>`).join("")}
-    </ul>`;
-    res.send(html);
-    
-    
-})
+
+
+
+app.get('/users', (req, res) => {
+  const html = `<ul>
+    ${users.map(u => `
+      <li>
+      <p>${u.id}</p>
+        <p>${u.first_name}</p>
+        <p>${u.last_name}</p>
+        <p>${u.email}</p>
+        <p>${u.gender}</p>
+        <p>${u.job_title}</p>
+        <img src="${u.avatar}" width="100"/>
+      </li>
+    `).join("")}
+  </ul>`;
+  res.send(html);
+});
+
+
 
 app.get('/api/users',(req,res)=>{
-    return res.json(users);
+   return res.json(users);
 });
 
-app.get('/api/users/:id',(req,res)=>{
-    const id=parseInt(req.params.id);
-    const user = users.find(ansh => ansh.id === id); 
-    return res.json(user);
-});
 
 
 
